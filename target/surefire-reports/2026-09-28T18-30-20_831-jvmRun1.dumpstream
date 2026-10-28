@@ -1,0 +1,3 @@
+# Created at 2026-09-28T18:30:22.395
+java.lang.NullPointerException: Cannot invoke "org.testng.xml.XmlTest.setXmlClasses(java.util.List)" because "this.m_currentTest" is null
+

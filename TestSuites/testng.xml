@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite parallel = "tests" name="Suite">   <!-- parallel="tests" - To run test in parallel mode-->
+  
+  <!-- Here we have implemented screenshot code with extent reports-->
+  <listeners>
+    <listener class-name="RahulShettyAcademy.TestComponents.Listeners"/>
+  </listeners>
+  
+  <test thread-count="5" name="Submit Order Test">  <!-- thread-count indicates how many methods allowed to run parallely-->
+    <classes>
+      <class name="RahulShettyAcademy.Tests.SubmitOrderTest"/>
+    </classes>
+  </test>  
+  
+  <test thread-count="5" name="Error Validation Test">
+    <classes>
+      <class name="RahulShettyAcademy.Tests.ErrorValidationTest"/>
+    </classes>
+  </test> 
+ 
+</suite> 
