@@ -5,6 +5,8 @@ public class ActionsDemo {
 	public static void main(String[] args) {
 
 		System.out.println("Hello from actions demo");
+		System.out.println("Hello from actions demo1");
+		
 	}	
 
 }
