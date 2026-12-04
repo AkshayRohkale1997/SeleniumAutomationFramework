@@ -6,6 +6,8 @@ public class ActionsDemo {
 
 		System.out.println("Hello from actions demo");
 		System.out.println("Hello from actions demo1");
+		System.out.println("Hello from actions demo2");
+
 		
 	}	
 
