@@ -16,6 +16,8 @@ public class AbstractComponents { //holding all reusable code - it will be paren
 
 	WebDriver driver;
 	WebDriverWait wait;
+	JavascriptExecutor jse;
+	
 	
 	public AbstractComponents(WebDriver driver) {
 		
@@ -36,35 +38,39 @@ public class AbstractComponents { //holding all reusable code - it will be paren
 	WebElement spinner;
 	
 	
-	//Wait for the element to appear
+	//Wait until element is visible
 	public void waitForElementToAppear(By findBy) {
-		wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+		wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 		wait.until(ExpectedConditions.visibilityOfElementLocated(findBy));
 	}
 	
-	//Wait for webelement to appear
-	public void waitForWebelementToAppear(WebElement ele) {
-		wait = new WebDriverWait(driver, Duration.ofSeconds(20));
-		wait.until(ExpectedConditions.visibilityOf(ele));
+	//Wait until element is clickable
+	public void waitForWebelementToClickable(WebElement element) {
+		wait.until(ExpectedConditions.elementToBeClickable(element));
 	}
 	
-	//Wait for the element to disappear
-	public void waitForWebelementToDisappear(WebElement ele) {
-		wait = new WebDriverWait(driver, Duration.ofSeconds(20));
-		wait.until(ExpectedConditions.invisibilityOf(ele));
+	//Wait until webelement is visible
+	public void waitForWebelementToAppear(WebElement element) {
+		wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+		wait.until(ExpectedConditions.visibilityOf(element));
+	}
+	
+	//Wait until element is invisible
+	public void waitForWebelementToDisappear(WebElement element) {
+		wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		wait.until(ExpectedConditions.invisibilityOf(element));
 	}
 	
 	//Scroll the window
 	public void scrollWindow(String value) {
-		
-		JavascriptExecutor jse = (JavascriptExecutor)driver;
+		jse = (JavascriptExecutor)driver;
 		jse.executeScript("window.scrollBy(0,"+value+")"); //Console - write a script - Place script here
 	}
 	
+		
 	//Cart
 	public CartPage goToCartPage() {
 		
-		waitForWebelementToDisappear(toastMessage);
 		waitForWebelementToDisappear(spinner);
 		cartHeader.click();
 		return new CartPage(driver);
@@ -73,7 +79,6 @@ public class AbstractComponents { //holding all reusable code - it will be paren
 	//Orders
 	public OrdersPage goToOrdersPage() {
 		
-		waitForWebelementToDisappear(toastMessage);
 		waitForWebelementToDisappear(spinner);
 		ordersHeader.click();
 		return new OrdersPage(driver);

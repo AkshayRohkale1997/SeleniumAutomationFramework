@@ -1,0 +1,36 @@
+[
+	{	
+		"invalidEmail" : "akshay555@gmail.com",
+		"invalidPassword" : "Akshay@123455",
+		"expectedErrorMessage" : "Incorrect email or password."
+	},
+	
+	{
+		"email" : "akshay55@gmail.com",
+		"password" : "Akshay@12345",
+		"actualProductName" : "ZARA COAT 3",
+		"productName" : "ZARA COAT 33"
+	},
+	
+	{
+		"email" : "akshay66@gmail.com",
+		"password" : "Akshay@54321",
+		"actualProductName" : "ADIDAS ORIGINAL",
+		"productName" : "ADIDAS ORIGINAL 12"
+	},
+	
+	{
+		"email" : "akshay77@gmail.com",
+		"password" : "Akshay@67890",
+		"actualProductName" : "IPHONE 13 PRO",
+		"productName" : "IPHONE 14 PRO"
+	},
+	
+	{
+		"email" : "akshay55@gmail.com",
+		"password" : "Akshay@12345",
+		"productName" : "ZARA COAT 3",
+		"invalidCuponCode" : "Ak55"
+	}
+	
+]

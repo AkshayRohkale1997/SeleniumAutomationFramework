@@ -11,13 +11,7 @@
     <run>
       <include name="ErrorHandling"/>   <!-- Only ErrorHandling group tests will execute Out of all tests here in this xml file-->
     </run>
-  </groups>
-  
-  <test thread-count="5" name="Submit Order Test">  <!-- thread-count indicates how many methods allowed to run parallely-->
-    <classes>
-      <class name="RahulShettyAcademy.Tests.SubmitOrderTest"/>
-    </classes>
-  </test>  
+  </groups>  
   
   <test thread-count="5" name="Error Validation Test">
     <classes>

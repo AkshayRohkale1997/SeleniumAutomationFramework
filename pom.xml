@@ -18,8 +18,8 @@
   
   <dependencies>
     
+    <!-- Source: https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java -->
     <dependency>
-      <!-- Source: https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java -->
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-java</artifactId>
       <version>4.51.0</version>
@@ -46,11 +46,25 @@
       <version>3.2.3</version>
     </dependency>
   
-     <!-- Source: https://mvnrepository.com/artifact/com.aventstack/extentreports -->
+    <!-- Source: https://mvnrepository.com/artifact/com.aventstack/extentreports -->
     <dependency>
       <groupId>com.aventstack</groupId>
       <artifactId>extentreports</artifactId>
       <version>5.1.2</version>
+    </dependency>
+    
+    <!-- Source: https://mvnrepository.com/artifact/io.cucumber/cucumber-java -->
+    <dependency>
+      <groupId>io.cucumber</groupId>
+      <artifactId>cucumber-java</artifactId>
+      <version>7.33.0</version>
+    </dependency>
+    
+    <!-- Source: https://mvnrepository.com/artifact/io.cucumber/cucumber-testng -->
+    <dependency>
+      <groupId>io.cucumber</groupId>
+      <artifactId>cucumber-testng</artifactId>
+      <version>7.33.0</version>
     </dependency>
     
   </dependencies>
@@ -114,6 +128,28 @@
            <suiteXmlFiles>
             <suiteXmlFile>TestSuites/ErrorValidation.xml</suiteXmlFile>
            </suiteXmlFiles>
+          </configuration>
+        </plugin>
+       </plugins>
+      </pluginManagement>
+     </build>
+     
+   </profile>
+   
+   <profile>
+     <id>CucumberTests</id>
+     
+     <build>
+      <pluginManagement>
+       <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>3.5.5</version>
+          <configuration>
+           <includes>
+            <include>**/TestNGTestRunner.java</include>
+           </includes>
           </configuration>
         </plugin>
        </plugins>

@@ -24,7 +24,7 @@ public class ProductCatalogue extends AbstractComponents{
 	List<WebElement> products;
 	
 	@FindBy(css = ".ng-animation")
-	WebElement spinner;
+	WebElement spinner;    //Loader
 	
 	//Store locator to wait
 	By productsBy = By.cssSelector(".mb-3");
@@ -41,13 +41,15 @@ public class ProductCatalogue extends AbstractComponents{
 	public List<WebElement> getProductList() {
 		
 		waitForElementToAppear(productsBy);
-		scrollWindow("60");
+		scrollWindow("120");
 		
 		return products;
 	}
 	
 	//Select the product by its name
 	public WebElement getProductByName(String productName) {
+		
+		//getProductList();  //Method chaining
 		
 		WebElement prod = getProductList().stream().filter(product -> product.findElement(By.cssSelector("b")).getText()
 		 		          .equals(productName)).findFirst().orElse(null);
@@ -57,13 +59,13 @@ public class ProductCatalogue extends AbstractComponents{
 	//Add product to cart
 	public void addProductToCart(String productName) {
 		
-	    waitForElementToAppear(toastMessage);
+	    //waitForElementToAppear(toastMessage);
 		waitForWebelementToDisappear(spinner);
 		
 		WebElement prod = getProductByName(productName);
 		prod.findElement(addToCart).click();  //here we cant apply pagefactory within webelement.findelement
 	    
-		waitForElementToAppear(toastMessage);
-	    waitForWebelementToDisappear(spinner);
+		//waitForElementToAppear(toastMessage);
+	    //waitForWebelementToDisappear(spinner);
 	}
 }

@@ -56,8 +56,10 @@ public class CartPage extends AbstractComponents{
 	//checkout
 	public CheckoutPage goToCheckout() {
 		
-		waitForWebelementToDisappear(toastMessage);
-		waitForWebelementToDisappear(spinner);
+		if(toastMessage.isDisplayed()) {
+			waitForWebelementToDisappear(toastMessage);
+		}
+		
 		checkout.click();
 		return new CheckoutPage(driver);
 	}

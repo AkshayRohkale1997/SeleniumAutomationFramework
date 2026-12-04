@@ -1,10 +1,12 @@
 package RahulShettyAcademy.pageobjects;
 
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.Properties;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
-
 import RahulShettyAcademy.AbstractComponents.AbstractComponents;
 
 public class LandingPage extends AbstractComponents {
@@ -60,8 +62,12 @@ public class LandingPage extends AbstractComponents {
 		return new ProductCatalogue(driver);
 	}
 	
-	public void goTo() {
-		driver.get("https://rahulshettyacademy.com/client");
+	public void goTo() throws IOException {	 //Get URL(A global property) from properties file
+		Properties properties = new Properties();
+		FileInputStream fis = new FileInputStream("D:\\Automation\\Workspace2\\SeleniumFrameworkDesign\\src\\main\\java\\RahulShettyAcademy\\Resources\\GlobalData.properties");
+		properties.load(fis);
+		final String url = properties.getProperty("url");
+		driver.get(url);
 	}
 	
 	public String getErrorMessage() {

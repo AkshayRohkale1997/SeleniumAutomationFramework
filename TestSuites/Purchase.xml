@@ -13,7 +13,7 @@
     </run>
   </groups>
   
-  <test thread-count="5" name="Submit Order Test"/>  <!-- thread-count indicates how many methods allowed to run parallely-->
+  <test thread-count="5" name="Submit Order Test">  <!-- thread-count indicates how many methods allowed to run parallely-->
     <classes>
       <class name="RahulShettyAcademy.Tests.SubmitOrderTest"/>
     </classes>

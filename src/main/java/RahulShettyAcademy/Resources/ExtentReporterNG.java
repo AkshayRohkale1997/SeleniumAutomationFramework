@@ -21,7 +21,7 @@ public class ExtentReporterNG {
 		//Main class - driver your all reporting execution
 		ExtentReports extent = new ExtentReports();;
 		extent.attachReporter(reporter);
-		extent.setSystemInfo("Tester", "Akshay");
+		extent.setSystemInfo("Tester", "Akshay Rohokale");
 		
 		return extent;
 		

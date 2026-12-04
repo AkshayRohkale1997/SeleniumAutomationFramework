@@ -40,6 +40,7 @@ public class StandAloneTest {
 		
 		//1st page - Product List page
 		//Scroll the window
+		Thread.sleep(2000L);
 		jse.executeScript("window.scrollBy(0,100)"); //Console - write a script - Place script here
 		
 		wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("div.mb-3")));
@@ -66,6 +67,7 @@ public class StandAloneTest {
 		
 		//2nd page - Cart page
 		//Scroll the window
+		Thread.sleep(2000L);
 		jse.executeScript("window.scrollBy(0,100)");
 		
 		//Verify products added into cart - generic locator - get a list of products
@@ -81,6 +83,7 @@ public class StandAloneTest {
 		
 		//3rd page - payment/shipping details page	
 		//scroll the window - payment details page
+		Thread.sleep(2000L);
 		jse.executeScript("window.scrollBy(0,150)");
 		
 		wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[text()='Credit Card Number ']/following-sibling::input")));
@@ -128,18 +131,5 @@ public class StandAloneTest {
 		Thread.sleep(3000);
 		driver.close();
 	}
-
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-
 }

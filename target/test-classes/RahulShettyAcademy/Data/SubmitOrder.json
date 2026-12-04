@@ -1,0 +1,37 @@
+[
+	{	
+	  	"email" : "akshay55@gmail.com",
+	  	"password" : "Akshay@12345",
+	  	"productName" : "ZARA COAT 3",
+	  	"creditCardNumber" : "123456789012345",
+	  	"cvvNumber" : "1234", 
+	  	"cardHolderName" : "Akshay", 
+	  	"cuponCode" : "Ak55",
+	  	"countryName" : "India",
+	  	"orderConfirmationMessage" : "THANKYOU FOR THE ORDER."
+	},
+
+  	{
+	  	"email" : "akshay66@gmail.com",
+	  	"password" : "Akshay@54321",
+	  	"productName" : "ADIDAS ORIGINAL",
+	  	"creditCardNumber" : "123456789012345",
+	  	"cvvNumber" : "1234", 
+	  	"cardHolderName" : "Akshay", 
+	  	"cuponCode" : "Ak66",
+	  	"countryName" : "India",
+	  	"orderConfirmationMessage" : "THANKYOU FOR THE ORDER."
+  	},
+
+  	{
+	  	"email" : "akshay77@gmail.com",
+	  	"password" : "Akshay@67890",
+	  	"productName" : "IPHONE 13 PRO",
+	  	"creditCardNumber" : "123456789012345",
+	  	"cvvNumber" : "1234", 
+	  	"cardHolderName" : "Akshay", 
+	  	"cuponCode" : "Ak77",
+	  	"countryName" : "India",
+	  	"orderConfirmationMessage" : "THANKYOU FOR THE ORDER."
+	}	
+]

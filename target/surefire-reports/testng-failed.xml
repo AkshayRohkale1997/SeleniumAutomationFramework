@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite parallel="tests" name="Failed suite [Suite]" guice-stage="DEVELOPMENT" verbose="0">
+<suite name="Failed suite [Suite]" guice-stage="DEVELOPMENT" verbose="0">
   <listeners>
     <listener class-name="RahulShettyAcademy.TestComponents.Listeners"/>
   </listeners>
-  <test thread-count="5" parallel="tests" name="Error Validation Test(failed)" verbose="0">
+  <test thread-count="5" name="Submit Order Test(failed)" verbose="0">
     <classes>
-      <class name="RahulShettyAcademy.Tests.ErrorValidationTest">
+      <class name="RahulShettyAcademy.Tests.SubmitOrderTest">
         <methods>
+          <include name="orderHistoryTest"/>
+          <include name="submitOrder" invocation-numbers="0"/>
           <include name="launchApplication"/>
-          <include name="loginErrorValidation"/>
           <include name="tearDown"/>
         </methods>
-      </class> <!-- RahulShettyAcademy.Tests.ErrorValidationTest -->
+      </class> <!-- RahulShettyAcademy.Tests.SubmitOrderTest -->
     </classes>
-  </test> <!-- Error Validation Test(failed) -->
+  </test> <!-- Submit Order Test(failed) -->
 </suite> <!-- Failed suite [Suite] -->

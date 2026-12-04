@@ -1,5 +1,6 @@
 package RahulShettyAcademy.TestComponents;
 
+import java.util.HashMap;
 import org.openqa.selenium.WebDriver;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
@@ -20,7 +21,7 @@ public class Listeners extends BaseTest implements ITestListener {
 	public void onTestStart(ITestResult result) {  //Code executes before any starts
 		//Extent Report - create entry here
 		test = extent.createTest(result.getMethod().getMethodName()); //Test case name
-		extentTest.set(test); //assign unique thread ID(ErrorValidationTest) - mappint test object
+		extentTest.set(test); //assign unique thread ID(ErrorValidationTest) - mapping test object
 	    //set()- it will store objects those are not thread safe
 	}
 
@@ -30,23 +31,51 @@ public class Listeners extends BaseTest implements ITestListener {
 
 		//Get the actual driver from class which is there in the result object
 		try {
-			//I can not use the test meethod to get the driver because fields are associated in class level but not method level
+			//I can not use the test method to get the driver because fields are associated in class level but not method level
 			driver = (WebDriver) result.getTestClass().getRealClass().getField("driver").get(result.getInstance());
 					
 		} catch (Exception e) {
 					
 			e.printStackTrace();
 		}
-				
+			
+		// Retrieve HashMap from TestNG parameters
+        @SuppressWarnings("unchecked")
+		HashMap<String, String> input = (HashMap<String, String>) result.getParameters()[0];
+
+        // Extract actual product name
+        String productName = input.get("productName");  //For each product purchase & product error validation
+        String invalidEmail = input.get("invalidEmail");  //For Login error validation
+        String invalidCupon = input.get("invalidCuponCode"); 
+        
 		//Take screenshot & Attach it to report
 		String filePath = null;  //Provide test case name which is Passed
 		try {
-			filePath = getScreenshot(result.getMethod().getMethodName(), driver);
+			if(invalidCupon != null) {
+				filePath = getScreenshot(result.getMethod().getMethodName() + "_" + invalidCupon, driver);
+			} else if(productName != null) {
+				filePath = getScreenshot(result.getMethod().getMethodName() + "_" + productName, driver);
+			} else if(invalidEmail != null){
+				filePath = getScreenshot(result.getMethod().getMethodName() + "_" + invalidEmail, driver);
+			}
+			
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-				
-		extentTest.get().addScreenCaptureFromPath(filePath, result.getMethod().getMethodName()); //Attach Filepath & Filename to extent report
+		
+		//Attach Filepath & Filename to extent report
+		try {
+			if(invalidCupon != null) {
+				extentTest.get().addScreenCaptureFromPath(filePath, result.getMethod().getMethodName() + "_" + invalidCupon);
+			} else if(productName != null) {
+				extentTest.get().addScreenCaptureFromPath(filePath, result.getMethod().getMethodName() + "_" + productName); 
+			} else if(invalidEmail != null){
+				extentTest.get().addScreenCaptureFromPath(filePath, result.getMethod().getMethodName() + "_" + invalidEmail);
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 
 	@Override
@@ -66,15 +95,43 @@ public class Listeners extends BaseTest implements ITestListener {
 			e.printStackTrace();
 		}
 		
+		//Retrieve HashMap from TestNG parameters
+        @SuppressWarnings("unchecked")
+		HashMap<String, String> input = (HashMap<String, String>) result.getParameters()[0];
+
+        //Extract values from json
+        String productName = input.get("productName");  //For each product purchase & product error validation
+        String invalidEmail = input.get("invalidEmail");  //For Login error validation
+		String invalidCupon = input.get("invalidCuponCode"); 
+       
 		//Take screenshot & Attach it to report
 		String filePath = null;  //Provide test case name which is failed
 		try {
-			filePath = getScreenshot(result.getMethod().getMethodName(), driver);
+			if(invalidCupon != null) {
+				filePath = getScreenshot(result.getMethod().getMethodName() + "_" + invalidCupon, driver);
+			} else if(productName != null) {
+				filePath = getScreenshot(result.getMethod().getMethodName() + "_" + productName, driver);
+			} else if(invalidEmail != null) {
+				filePath = getScreenshot(result.getMethod().getMethodName() + "_" + invalidEmail, driver);
+			}
+			
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 		
-		extentTest.get().addScreenCaptureFromPath(filePath, result.getMethod().getMethodName()); //Attach Filepath & Filename to extent report
+		//Attach Filepath & Filename to extent report
+		try {
+			if(invalidCupon != null) {
+				extentTest.get().addScreenCaptureFromPath(filePath, result.getMethod().getMethodName() + "_" + invalidCupon);
+			} else if(productName != null) {
+				extentTest.get().addScreenCaptureFromPath(filePath, result.getMethod().getMethodName() + "_" + productName); 
+			} else if(invalidEmail != null){
+				extentTest.get().addScreenCaptureFromPath(filePath, result.getMethod().getMethodName() + "_" + invalidEmail);
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 
 	@Override

@@ -20,37 +20,37 @@ public class CheckoutPage extends AbstractComponents{
 	}
 	
 	@FindBy(xpath = "//div[text()='Credit Card Number ']/following-sibling::input")
-	WebElement creditCardNumber;
+	private WebElement creditCardNumber;
 	
 	@FindBy(xpath = "//div[text()='CVV Code ']/following-sibling::input")
-	WebElement cvvCode;
+	private WebElement cvvCode;
 	
 	@FindBy(xpath = "//div[text()='Name on Card ']/following-sibling::input")
-	WebElement cardHolderName;
+	private WebElement cardHolderName;
 	
 	@FindBy(xpath = "//div[text()='Apply Coupon ']/following-sibling::input")
-	WebElement cuponCode;
+	private WebElement cuponBox;
 	
 	@FindBy(css = "[type='submit']")
-	WebElement submitCupon;
+	private WebElement submitCupon;
 	
 	@FindBy(xpath = "//p[text()='* Invalid Coupon']")
-	WebElement invalidCupon;
+	private WebElement invalidCupon;
 	
 	@FindBy(css = "input[placeholder='Select Country']")
-	WebElement enterCountry;
+	private WebElement enterCountry;
 	
 	@FindBy(xpath = "(//button[contains(@class,'ta-item')])[2]")
-	WebElement selectCountry;
+	private WebElement selectCountry;
 	
 	@FindBy(css = ".action__submit")
 	WebElement placeOrder;
 	
 	@FindBy(css = "#toast-container")
-	WebElement toastMessage;
+	private WebElement toastMessage;
 	
 	@FindBy(css = ".ng-animation")
-	WebElement spinner;
+	private WebElement spinner;
 	
 	//wait for Visibilty of element
 	By visibleElement = By.xpath("//div[text()='Credit Card Number ']/following-sibling::input");
@@ -60,7 +60,7 @@ public class CheckoutPage extends AbstractComponents{
 	
 	//Action methods
 	//Enter payment details
-	public boolean enterPaymentDetails(String cardNumber, String cvv, String name, String cupon) {
+	public void enterPaymentDetails(String cardNumber, String cvv, String name) {
 		
 		waitForElementToAppear(visibleElement);
 		scrollWindow("150");
@@ -69,19 +69,12 @@ public class CheckoutPage extends AbstractComponents{
 		creditCardNumber.sendKeys(cardNumber);
 		cvvCode.sendKeys(cvv);
 		cardHolderName.sendKeys(name);
-		cuponCode.sendKeys(cupon);
-		submitCupon.click();
-		waitForWebelementToAppear(invalidCupon);
-		return(invalidCupon.isDisplayed());
 	}
 	
 	//Select country
 	public void selectCountry(String countryName) {
 		
 		Actions act = new Actions(driver);
-		
-		waitForWebelementToAppear(invalidCupon);
-		waitForWebelementToDisappear(spinner);
 		
 		act.sendKeys(enterCountry, countryName).build().perform();
 		waitForElementToAppear(countryList);
@@ -94,4 +87,19 @@ public class CheckoutPage extends AbstractComponents{
 		placeOrder.click();
 		return new ConfirmationPage(driver);
 	}
+	
+	//Verify invalid cupon error message
+	public boolean invalidCuponValidation(String cuponCode) {
+		waitForElementToAppear(visibleElement);
+		scrollWindow("150");
+		
+		cuponBox.sendKeys(cuponCode);
+		submitCupon.click();
+		waitForWebelementToAppear(invalidCupon);
+		waitForWebelementToDisappear(spinner);
+		return(invalidCupon.isDisplayed());
+	}
+	
+	
+	
 }
