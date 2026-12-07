@@ -82,7 +82,7 @@ public class SubmitOrderTest extends BaseTest {
     public Object[][] getData() throws Exception {
     	    	
     	//Fetch JSON data and store it into a List of HashMaps
-    	List<HashMap<String,String>> data = getJsonDataToMap("D:\\Automation\\Workspace2\\SeleniumFrameworkDesign\\src\\test\\java\\RahulShettyAcademy\\Data\\PurchaseOrder.json");
+    	List<HashMap<String,String>> data = getJsonDataToMap("D:\\Automation\\Workspace2\\SeleniumFrameworkDesign\\src\\test\\java\\RahulShettyAcademy\\Data\\SubmitOrder.json");
     	
     	/*Returns list of HashMaps in a two-dimensional Object array for TestNG.
     	 *No hardcoded data - all the data is nicely placed in one json file
