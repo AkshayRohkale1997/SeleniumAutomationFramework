@@ -17,19 +17,6 @@ public class SubmitOrderTest extends BaseTest {
 	
     @Test(enabled = true, dataProvider = "getData", groups = {"Purchase"}, priority = 1)
     public void submitOrder(HashMap<String,String> input) throws Exception {  //Here we are receiving input from HashMap - avoids writting multiple parameters
-		
-//    	//Registration
-//    	RegistrationPage registrationPage = new RegistrationPage(driver);
-//		registrationPage.completeRegistration(
-//				input.get("firstName"),
-//				input.get("lastName"),
-//				input.get("email"),
-//				input.get("phoneNumber"),
-//				input.get("occupation"),
-//				input.get("gender"),
-//				input.get("password"),
-//				input.get("confirmPassword")
-//		);
     	
 		//Login
 		//Instead of creating new object for every page here just encapsulate it in methods in respective pages
